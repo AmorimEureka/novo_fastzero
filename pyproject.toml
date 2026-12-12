@@ -42,6 +42,8 @@ run = 'fastapi dev fastzero/app.py'
 pre_test = 'task lint'
 test = 'pytest -s -x --cov=fastzero -vv'
 post_test = 'coverage html'
+
+
 [dependency-groups]
 dev = [
     "ruff (>=0.17.5,<0.18.0)",
