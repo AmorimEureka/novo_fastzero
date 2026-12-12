@@ -43,6 +43,7 @@ def test_create_user_db(client):
     }
 
 
+# -----------------------------------------------------------------------
 def test_read_users(client):
     response = client.get('/users/')
 
@@ -54,6 +55,42 @@ def test_read_users(client):
     }
 
 
+# -----------------------------------------------------------------------
+def test_read_user_usuario_unico(client):
+    response = client.get('/users/1')
+
+    # breakpoint()
+
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == {
+        'id': 1,
+        'username': 'alice',
+        'email': 'alice@example.com'
+        }
+
+
+def test_read_users_raise_error_id_usuario_maior_que_existente(client):
+    response = client.get('/users/700')
+
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {'detail': 'Deu ruim!! Não acahado'}
+
+
+def test_read_users_raise_error_id_usuario_igual_zero(client):
+    response = client.get('/users/0')
+
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {'detail': 'Deu ruim!! Não acahado'}
+
+
+def test_read_users_raise_error_id_usuario_menor_que_zero(client):
+    response = client.get('/users/-1')
+
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {'detail': 'Deu ruim!! Não acahado'}
+
+
+# ------------------------------------------------------------------------
 def test_update_users(client):
     response = client.put(
         '/users/1',
