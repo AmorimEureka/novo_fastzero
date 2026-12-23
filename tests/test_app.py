@@ -65,8 +65,8 @@ def test_read_user_usuario_unico(client):
     assert response.json() == {
         'id': 1,
         'username': 'alice',
-        'email': 'alice@example.com'
-        }
+        'email': 'alice@example.com',
+    }
 
 
 def test_read_users_raise_error_id_usuario_maior_que_existente(client):

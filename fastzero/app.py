@@ -49,10 +49,9 @@ def read_users():
     return {'users': database}
 
 
+# -----------------------------------------------------------------------
 @app.get(
-        '/users/{user_id}',
-        status_code=HTTPStatus.OK,
-        response_model=UserPublic
+    '/users/{user_id}', status_code=HTTPStatus.OK, response_model=UserPublic
 )
 def get_users(user_id: int):
 
