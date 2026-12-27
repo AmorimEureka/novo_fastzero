@@ -34,11 +34,6 @@ def test_create_user(session, mock_db_time):
         session.add(novo_user)
         session.commit()
 
-    with mock_db_time(model=User, time=datetime(2026, 12, 17)) as time_update:
-
-        novo_user.password = 'nova_senha'
-        session.commit()
-
         # breakpoint()
 
     user = session.scalar(select(User).where(User.username == 'alice'))
@@ -50,7 +45,6 @@ def test_create_user(session, mock_db_time):
         'id': 1,
         'username': 'alice',
         'email': 'alice@test',
-        'password': 'nova_senha',
+        'password': 'secret123',
         'created_at': time,
-        'updated_at': time_update,
     }

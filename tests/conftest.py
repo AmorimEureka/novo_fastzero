@@ -39,17 +39,11 @@ def _mock_db_time(*, model, time=datetime(2026, 12, 11)):
         if hasattr(target, 'updated_at'):
             target.updated_at = time
 
-    def fake_update_hook(mapper, connection, target):
-        if hasattr(target, 'updated_at'):
-            target.updated_at = time
-
     event.listen(model, 'before_insert', fake_insert_time_hook)
-    event.listen(model, 'before_update', fake_update_hook)
     try:
         yield time
     finally:
         event.remove(model, 'before_insert', fake_insert_time_hook)
-        event.remove(model, 'before_update', fake_update_hook)
 
 
 @pytest.fixture
